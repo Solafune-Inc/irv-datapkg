@@ -107,7 +107,7 @@ def download_from_CDS(
             year: Year of dataset applicability
         output_path: Where to save the downloaded file
     """
-    client = cdsapi.Client()
+    client = cdsapi.Client(verify=False)
 
     # N.B. Files are covered by licences which need to be manually accepted, e.g.
     # https://cds.climate.copernicus.eu/cdsapp/#!/terms/satellite-land-cover

@@ -88,7 +88,9 @@ rule checksums:
         "data/{ISO3}/storm.csv",
         "data/{ISO3}/wri_powerplants/wri-powerplants__{ISO3}.gpkg",
         "data/{ISO3}/copernicus_lulc/copernicus_lulc__{ISO3}.tif",
-        "data/{ISO3}/copernicus_dem/copernicus_dem__{ISO3}.tif",
+        expand("data/{{ISO3}}/copernicus_lulc/copernicus_lulc_{year}__{{ISO3}}.tif", year=[2015, 2016, 2017, 2018, 2019]),
+        # Temporarily disabled due to connection issues with prism-dem-open.copernicus.eu
+        # "data/{ISO3}/copernicus_dem/copernicus_dem__{ISO3}.tif",
     output:
         checksums="data/{ISO3}/md5sum.txt",
     shell:
